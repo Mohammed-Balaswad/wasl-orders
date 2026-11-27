@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "test": "vitest run",
     "lint": "oxlint",
     "preview": "vite preview"
   },
@@ -23,4 +24,5 @@
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
+
 }
