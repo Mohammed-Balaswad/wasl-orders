@@ -1,0 +1,31 @@
+.toolbar {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.toolbar__status {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 20;
+  padding: var(--space-3) var(--page-pad) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 -1px 3px rgba(31, 36, 40, 0.06);
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-6);
+  }
+
+  .toolbar__status {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
