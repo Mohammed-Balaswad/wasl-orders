@@ -1,0 +1,54 @@
+.orders-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.orders-table th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: var(--space-3) var(--space-4);
+  border-block-end: 1px solid var(--border);
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  font-size: var(--text-secondary);
+  font-weight: var(--font-medium);
+  text-align: start;
+}
+
+.orders-table td {
+  padding: var(--space-4);
+  border-block-end: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.orders-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.orders-table__customer {
+  font-weight: var(--font-medium);
+}
+
+.orders-table__secondary {
+  color: var(--text-muted);
+  font-size: var(--text-secondary);
+}
+
+.orders-table__id {
+  inline-size: 128px;
+}
+
+.orders-table__amount {
+  inline-size: 168px;
+  white-space: nowrap;
+}
+
+.orders-table__date {
+  inline-size: 176px;
+}
+
+.orders-table__status {
+  inline-size: 160px;
+}

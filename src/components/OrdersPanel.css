@@ -1,0 +1,23 @@
+.panel {
+  min-block-size: 240px;
+  margin-block-start: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(31, 36, 40, 0.06);
+  overflow: clip;
+}
+
+.panel__loading {
+  margin: 0;
+  padding: var(--space-4);
+  border-block-end: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-secondary);
+}
+
+@media (min-width: 768px) {
+  .panel {
+    margin-block-start: var(--space-6);
+  }
+}
