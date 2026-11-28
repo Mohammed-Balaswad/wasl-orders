@@ -1,0 +1,27 @@
+.sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sort__label {
+  font-size: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+.sort__select {
+  block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-secondary);
+  font-weight: var(--font-medium);
+  cursor: pointer;
+}
+
+.sort__select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
