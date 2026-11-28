@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
-import { fetchOrders } from '../api/orders'
+import { fetchOrders, OrdersError } from '../api/orders'
 import type { Order } from '../types/order'
 
 export type OrdersState =
   | { status: 'loading' }
-  | { status: 'error'; message: string }
+  | { status: 'error'; message: string; details: string }
   | { status: 'success'; orders: Order[] }
 
 export function useOrders() {
@@ -23,9 +23,15 @@ export function useOrders() {
       .then((orders) => setState({ status: 'success', orders }))
       .catch((error: unknown) => {
         if (controller.signal.aborted) return
-        const message =
-          error instanceof Error ? error.message : 'حدث خطأ غير متوقع.'
-        setState({ status: 'error', message })
+        if (error instanceof OrdersError) {
+          setState({ status: 'error', message: error.message, details: error.detail })
+          return
+        }
+        setState({
+          status: 'error',
+          message: 'حدث خطأ غير متوقع. أعد المحاولة.',
+          details: error instanceof Error ? error.message : String(error),
+        })
       })
 
     return () => controller.abort()
