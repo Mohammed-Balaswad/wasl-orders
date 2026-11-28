@@ -1,0 +1,104 @@
+.search {
+  min-width: 0;
+}
+
+.search__label {
+  display: block;
+  margin-block-end: var(--space-2);
+  font-size: var(--text-secondary);
+  font-weight: var(--font-medium);
+}
+
+.search__field {
+  position: relative;
+}
+
+.search__icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--space-4);
+  translate: 0 -50%;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search__input {
+  display: block;
+  inline-size: 100%;
+  block-size: 48px;
+  padding-inline: 48px 72px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-body);
+  appearance: none;
+}
+
+.search__input::placeholder {
+  color: var(--text-muted);
+}
+
+.search__input::-webkit-search-cancel-button,
+.search__input::-webkit-search-decoration {
+  appearance: none;
+  display: none;
+}
+
+.search__input:focus-visible {
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.search__clear {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--space-1);
+  translate: 0 -50%;
+  min-inline-size: 44px;
+  block-size: 44px;
+  padding-inline: var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--green-ink);
+  font-size: var(--text-secondary);
+  font-weight: var(--font-medium);
+  cursor: pointer;
+}
+
+.search__clear:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.search__hint {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--space-4);
+  translate: 0 -50%;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--space-1);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--text-meta);
+  line-height: 20px;
+}
+
+@media (hover: none) {
+  .search__hint {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .search {
+    inline-size: min(100%, 420px);
+  }
+
+  .search__input {
+    block-size: 52px;
+  }
+}

@@ -7,11 +7,13 @@ export type OrdersErrorKind = 'network' | 'http' | 'parse' | 'shape'
 
 export class OrdersError extends Error {
   readonly kind: OrdersErrorKind
+  readonly detail: string
 
-  constructor(kind: OrdersErrorKind, message: string) {
+  constructor(kind: OrdersErrorKind, message: string, detail = `${kind} ${ORDERS_URL}`) {
     super(message)
     this.name = 'OrdersError'
     this.kind = kind
+    this.detail = detail
   }
 }
 
@@ -49,7 +51,7 @@ async function applyDevSimulation(signal?: AbortSignal): Promise<void> {
     })
   }
   if (params.get('error') === '1') {
-    throw new OrdersError('network', 'فشل محاكى للتجربة. اضغط إعادة المحاولة.')
+    throw new OrdersError('network', 'فشل محاكى للتجربة. أعد المحاولة.', 'simulated failure')
   }
 }
 
@@ -61,29 +63,33 @@ export async function fetchOrders(signal?: AbortSignal): Promise<Order[]> {
     response = await fetch(ORDERS_URL, { signal })
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') throw e
-    throw new OrdersError('network', 'تعذر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.')
+    throw new OrdersError('network', 'تعذر الاتصال بالخادم. تأكد من الإنترنت ثم أعد المحاولة.')
   }
 
   if (!response.ok) {
-    throw new OrdersError('http', `تعذر تحميل الطلبات (رمز الخطأ ${response.status}).`)
+    throw new OrdersError(
+      'http',
+      'الخادم لم يرسل بيانات الطلبات. أعد المحاولة بعد قليل.',
+      `http ${response.status} ${ORDERS_URL}`,
+    )
   }
 
   let data: unknown
   try {
     data = await response.json()
   } catch {
-    throw new OrdersError('parse', 'وصلت بيانات غير مقروءة. حاول مرة أخرى.')
+    throw new OrdersError('parse', 'وصلت بيانات غير مقروءة. أعد المحاولة.')
   }
 
   if (!isRecord(data) || !Array.isArray(data.orders)) {
-    throw new OrdersError('shape', 'شكل البيانات غير متوقع.')
+    throw new OrdersError('shape', 'وصلت البيانات بشكل غير متوقع. أعد المحاولة.')
   }
 
   const orders = data.orders.filter(isOrder)
   const skipped = data.orders.length - orders.length
   if (skipped > 0) console.warn(`تم تجاوز ${skipped} طلب(ات) ببيانات غير صالحة`)
   if (data.orders.length > 0 && orders.length === 0) {
-    throw new OrdersError('shape', 'شكل البيانات غير متوقع.')
+    throw new OrdersError('shape', 'وصلت البيانات بشكل غير متوقع. أعد المحاولة.')
   }
   return orders
 }

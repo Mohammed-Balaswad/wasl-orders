@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { sortOrders } from './sort'
+import { getSortOption, SORT_OPTIONS, sortOrders } from './sort'
+import type { SortOptionValue } from './sort'
 import { makeOrder } from './orders.fixture'
 
 const a = makeOrder({ id: 'a', total: 300, created_at: '2026-11-03T08:00:00+03:00' })
@@ -37,5 +38,17 @@ describe('sortOrders', () => {
   })
   it('مصفوفة فارغة', () => {
     expect(sortOrders([], 'date', 'asc')).toEqual([])
+  })
+})
+
+describe('SORT_OPTIONS', () => {
+  it('الخيار الأول هو الأحدث أولًا (الترتيب الافتراضي)', () => {
+    expect(SORT_OPTIONS[0]).toMatchObject({ key: 'date', direction: 'desc' })
+  })
+  it('كل قيمة تعيد خيارها، والقيمة المجهولة ترجع للافتراضي', () => {
+    for (const option of SORT_OPTIONS) {
+      expect(getSortOption(option.value).value).toBe(option.value)
+    }
+    expect(getSortOption('nope' as SortOptionValue).value).toBe('date-desc')
   })
 })
