@@ -36,7 +36,7 @@
 }
 
 .status-tabs__option:has(:focus-visible) {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--focus-on-green);
   outline-offset: 2px;
 }
 
@@ -71,7 +71,7 @@
 
 @media (min-width: 768px) {
   .status-tabs {
-    min-inline-size: 440px;
+    min-inline-size: 480px;
   }
 
   .status-tabs__option {
@@ -82,6 +82,12 @@
 
   .status-tabs__count {
     font-size: var(--text-secondary);
+  }
+}
+
+@media (max-width: 359px) {
+  .status-tabs__label {
+    font-size: var(--text-meta);
   }
 }
 
