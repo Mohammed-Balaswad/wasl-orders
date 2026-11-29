@@ -4,7 +4,7 @@ import type { Order } from '../types/order'
 
 export type OrdersState =
   | { status: 'loading' }
-  | { status: 'error'; message: string; details: string }
+  | { status: 'error'; message: string }
   | { status: 'success'; orders: Order[] }
 
 export function useOrders() {
@@ -23,14 +23,11 @@ export function useOrders() {
       .then((orders) => setState({ status: 'success', orders }))
       .catch((error: unknown) => {
         if (controller.signal.aborted) return
-        if (error instanceof OrdersError) {
-          setState({ status: 'error', message: error.message, details: error.detail })
-          return
-        }
+        console.error(error)
         setState({
           status: 'error',
-          message: 'حدث خطأ غير متوقع. أعد المحاولة.',
-          details: error instanceof Error ? error.message : String(error),
+          message:
+            error instanceof OrdersError ? error.message : 'حدث خطأ غير متوقع. أعد المحاولة.',
         })
       })
 
