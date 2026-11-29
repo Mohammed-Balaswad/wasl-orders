@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatAmount, formatDate, formatDateCompact } from './format'
+import { formatAmount, formatDate, formatDateCompact, formatDateTime } from './format'
 
 describe('formatAmount', () => {
   it('يضيف فواصل الآلاف والعملة بأرقام لاتينية', () => {
@@ -41,5 +41,21 @@ describe('formatDateCompact', () => {
   })
   it('تاريخ غير صالح يرجع شرطة', () => {
     expect(formatDateCompact('nope')).toBe('—')
+  })
+})
+
+describe('formatDateTime', () => {
+  it('يعرض التاريخ والوقت بتوقيت اليمن', () => {
+    const out = formatDateTime('2026-11-22T17:27:00+03:00')
+    expect(out).toContain('22')
+    expect(out).toContain('نوفمبر')
+    expect(out).toContain('2026')
+    expect(out).toContain('5:27')
+  })
+  it('يستخدم توقيت اليمن مهما كان توقيت التخزين', () => {
+    expect(formatDateTime('2026-11-22T14:27:00+00:00')).toContain('5:27')
+  })
+  it('قيمة غير صالحة ترجع شرطة', () => {
+    expect(formatDateTime('nope')).toBe('—')
   })
 })

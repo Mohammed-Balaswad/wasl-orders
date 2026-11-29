@@ -9,6 +9,16 @@ const dateFormatter = new Intl.DateTimeFormat('ar-u-nu-latn', {
   timeZone: 'Asia/Aden',
 })
 
+const dateTimeFormatter = new Intl.DateTimeFormat('ar-u-nu-latn', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+  timeZone: 'Asia/Aden',
+})
+
 const dayMonthFormatter = new Intl.DateTimeFormat('ar-u-nu-latn', {
   day: 'numeric',
   month: 'long',
@@ -34,4 +44,9 @@ export function formatDateCompact(iso: string, now: number = Date.now()): string
   if (Number.isNaN(time)) return '—'
   const sameYear = yearFormatter.format(time) === yearFormatter.format(now)
   return sameYear ? dayMonthFormatter.format(time) : dateFormatter.format(time)
+}
+
+export function formatDateTime(iso: string): string {
+  const time = Date.parse(iso)
+  return Number.isNaN(time) ? '—' : dateTimeFormatter.format(time)
 }
