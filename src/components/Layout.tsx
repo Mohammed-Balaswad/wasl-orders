@@ -4,16 +4,17 @@ import './Layout.css'
 interface LayoutProps {
   header: ReactNode
   children: ReactNode
+  hasDock?: boolean
 }
 
-export function Layout({ header, children }: LayoutProps) {
+export function Layout({ header, children, hasDock = true }: LayoutProps) {
   return (
     <div className="layout">
       <a className="skip-link" href="#main">
         انتقل إلى المحتوى
       </a>
       {header}
-      <main className="page" id="main">
+      <main className={hasDock ? 'page page--dock' : 'page'} id="main">
         {children}
       </main>
     </div>
