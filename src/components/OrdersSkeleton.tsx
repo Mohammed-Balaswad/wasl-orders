@@ -12,6 +12,7 @@ export function OrdersSkeleton() {
           <span className="skeleton__block skeleton__block--amount" />
           <span className="skeleton__block skeleton__block--date" />
           <span className="skeleton__block skeleton__block--status" />
+          <span className="skeleton__block skeleton__block--chevron" />
         </li>
       ))}
     </ul>

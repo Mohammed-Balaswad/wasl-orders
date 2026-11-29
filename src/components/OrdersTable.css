@@ -23,6 +23,46 @@
   vertical-align: middle;
 }
 
+.orders-table tbody tr {
+  position: relative;
+}
+
+.orders-table__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.orders-table__link.is-last-opened {
+  color: var(--link-visited);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.orders-table__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.orders-table__link:focus-visible {
+  outline: none;
+}
+
+.orders-table tbody tr:has(.orders-table__link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .orders-table tbody tr:hover {
+    background: var(--surface-sunken);
+  }
+
+  .orders-table tbody tr:hover .orders-table__link {
+    text-decoration: underline;
+  }
+}
+
 .orders-table tbody tr:last-child td {
   border-block-end: 0;
 }
