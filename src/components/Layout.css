@@ -6,8 +6,11 @@
   width: 100%;
   max-width: var(--vp-wide);
   margin-inline: auto;
-  padding: var(--space-4) var(--page-pad)
-    calc(var(--dock-height) + var(--space-4) + env(safe-area-inset-bottom, 0px));
+  padding: var(--space-4) var(--page-pad) var(--space-8);
+}
+
+.page--dock {
+  padding-block-end: calc(var(--dock-height) + var(--space-4) + env(safe-area-inset-bottom, 0px));
 }
 
 .skip-link {
@@ -30,7 +33,8 @@
 }
 
 @media (min-width: 768px) {
-  .page {
+  .page,
+  .page--dock {
     padding-block: var(--space-6) var(--space-12);
   }
 }

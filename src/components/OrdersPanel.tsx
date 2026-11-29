@@ -20,6 +20,7 @@ interface OrdersPanelProps {
   query: string
   status: StatusFilter
   sort: SortOptionValue
+  lastOpenedId: string | null
   onSortChange: (value: SortOptionValue) => void
   onEmptyAction: (action: EmptyAction) => void
   onRetry: () => void
@@ -31,6 +32,7 @@ export function OrdersPanel({
   query,
   status,
   sort,
+  lastOpenedId,
   onSortChange,
   onEmptyAction,
   onRetry,
@@ -65,7 +67,11 @@ export function OrdersPanel({
         />
       )}
       {state.status === 'success' && orders.length > 0 && (
-        wide ? <OrdersTable orders={orders} /> : <OrdersList orders={orders} />
+        wide ? (
+          <OrdersTable orders={orders} lastOpenedId={lastOpenedId} />
+        ) : (
+          <OrdersList orders={orders} lastOpenedId={lastOpenedId} />
+        )
       )}
     </section>
   )
