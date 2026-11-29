@@ -18,20 +18,34 @@ export class OrdersError extends Error {
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
+const isFiniteNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+
+const isDateString = (v: unknown): v is string =>
+  typeof v === 'string' && !Number.isNaN(Date.parse(v))
+
+const isItem = (v: unknown): boolean =>
+  isRecord(v) && typeof v.name === 'string' && isFiniteNumber(v.qty) && isFiniteNumber(v.price)
+
+const isStep = (v: unknown): boolean =>
+  isRecord(v) && typeof v.step === 'string' && isDateString(v.at)
+
 export function isOrder(v: unknown): v is Order {
   if (!isRecord(v)) return false
   return (
     typeof v.id === 'string' &&
     typeof v.customer === 'string' &&
-    typeof v.total === 'number' &&
-    Number.isFinite(v.total) &&
-    typeof v.created_at === 'string' &&
-    !Number.isNaN(Date.parse(v.created_at)) &&
+    isFiniteNumber(v.total) &&
+    isFiniteNumber(v.delivery_fee) &&
+    typeof v.phone === 'string' &&
+    typeof v.address === 'string' &&
+    isDateString(v.created_at) &&
     typeof v.status === 'string' &&
     (STATUSES as readonly string[]).includes(v.status) &&
     typeof v.status_ar === 'string' &&
     Array.isArray(v.items) &&
-    Array.isArray(v.timeline)
+    v.items.every(isItem) &&
+    Array.isArray(v.timeline) &&
+    v.timeline.every(isStep)
   )
 }
 

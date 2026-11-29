@@ -61,6 +61,21 @@ describe('fetchOrders', () => {
     expect(orders.map((o) => o.id)).toEqual(['ok'])
   })
 
+  it('يتجاوز الطلب الذي فيه عنصر أو مرحلة تالفة', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    mockFetch(
+      jsonResponse({
+        orders: [
+          makeOrder({ id: 'ok' }),
+          { ...makeOrder({ id: 'bad-item' }), items: [{ name: 'x', qty: 'two', price: 1 }] },
+          { ...makeOrder({ id: 'bad-step' }), timeline: [{ step: 'x', at: 'not-a-date' }] },
+        ],
+      }),
+    )
+    const orders = await fetchOrders()
+    expect(orders.map((o) => o.id)).toEqual(['ok'])
+  })
+
   it('يرفض الحالة غير المعروفة', async () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     mockFetch(jsonResponse({ orders: [{ ...makeOrder(), status: 'lost' }] }))
