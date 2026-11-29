@@ -7,13 +7,11 @@ export type OrdersErrorKind = 'network' | 'http' | 'parse' | 'shape'
 
 export class OrdersError extends Error {
   readonly kind: OrdersErrorKind
-  readonly detail: string
 
-  constructor(kind: OrdersErrorKind, message: string, detail = `${kind} ${ORDERS_URL}`) {
+  constructor(kind: OrdersErrorKind, message: string) {
     super(message)
     this.name = 'OrdersError'
     this.kind = kind
-    this.detail = detail
   }
 }
 
@@ -51,7 +49,7 @@ async function applyDevSimulation(signal?: AbortSignal): Promise<void> {
     })
   }
   if (params.get('error') === '1') {
-    throw new OrdersError('network', 'فشل محاكى للتجربة. أعد المحاولة.', 'simulated failure')
+    throw new OrdersError('network', 'فشل محاكى للتجربة. أعد المحاولة.')
   }
 }
 
@@ -67,11 +65,7 @@ export async function fetchOrders(signal?: AbortSignal): Promise<Order[]> {
   }
 
   if (!response.ok) {
-    throw new OrdersError(
-      'http',
-      'الخادم لم يرسل بيانات الطلبات. أعد المحاولة بعد قليل.',
-      `http ${response.status} ${ORDERS_URL}`,
-    )
+    throw new OrdersError('http', 'الخادم لم يرسل بيانات الطلبات. أعد المحاولة بعد قليل.')
   }
 
   let data: unknown

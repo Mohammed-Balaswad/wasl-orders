@@ -48,7 +48,7 @@ export function OrdersPanel({
       )}
       {loading && phase === 'skeleton' && <OrdersSkeleton />}
       {state.status === 'error' && (
-        <ErrorState message={state.message} details={state.details} onRetry={onRetry} />
+        <ErrorState message={state.message} onRetry={onRetry} />
       )}
       {state.status === 'success' && (
         <PanelBar

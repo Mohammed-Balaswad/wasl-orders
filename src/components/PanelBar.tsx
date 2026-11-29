@@ -13,7 +13,7 @@ export function PanelBar({ visibleCount, totalCount, sort, onSortChange }: Panel
   return (
     <div className="panel-bar">
       <p className="panel-bar__text" role="status">
-        {`عرض ${visibleCount} من ${totalCount} طلب`}
+        {`${visibleCount} من ${totalCount} طلب`}
       </p>
       <SortControl value={sort} onChange={onSortChange} />
     </div>

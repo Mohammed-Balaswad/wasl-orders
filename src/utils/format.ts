@@ -9,6 +9,17 @@ const dateFormatter = new Intl.DateTimeFormat('ar-u-nu-latn', {
   timeZone: 'Asia/Aden',
 })
 
+const dayMonthFormatter = new Intl.DateTimeFormat('ar-u-nu-latn', {
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'Asia/Aden',
+})
+
+const yearFormatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  timeZone: 'Asia/Aden',
+})
+
 export function formatAmount(amount: number): string {
   return `${amountFormatter.format(amount)} ر.ي`
 }
@@ -16,4 +27,11 @@ export function formatAmount(amount: number): string {
 export function formatDate(iso: string): string {
   const time = Date.parse(iso)
   return Number.isNaN(time) ? '—' : dateFormatter.format(time)
+}
+
+export function formatDateCompact(iso: string, now: number = Date.now()): string {
+  const time = Date.parse(iso)
+  if (Number.isNaN(time)) return '—'
+  const sameYear = yearFormatter.format(time) === yearFormatter.format(now)
+  return sameYear ? dayMonthFormatter.format(time) : dateFormatter.format(time)
 }

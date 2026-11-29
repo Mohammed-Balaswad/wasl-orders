@@ -1,5 +1,5 @@
 import type { Order } from '../types/order'
-import { formatAmount, formatDate } from '../utils/format'
+import { formatAmount, formatDateCompact } from '../utils/format'
 import { StatusBadge } from './StatusBadge'
 import './OrdersList.css'
 
@@ -16,7 +16,7 @@ export function OrdersList({ orders }: OrdersListProps) {
           <span className="orders-list__amount">{formatAmount(order.total)}</span>
           <span className="orders-list__meta">
             <span className="order-id" dir="ltr">{order.id}</span>
-            <time dateTime={order.created_at}>{formatDate(order.created_at)}</time>
+            <time dateTime={order.created_at}>{formatDateCompact(order.created_at)}</time>
           </span>
           <StatusBadge status={order.status} />
         </li>

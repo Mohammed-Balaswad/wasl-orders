@@ -25,12 +25,11 @@ describe('fetchOrders', () => {
     await expect(fetchOrders()).rejects.toMatchObject({ kind: 'http' })
   })
 
-  it('لا يعرض رمز http للمستخدم لكنه يحفظه في تفاصيل الدعم', async () => {
+  it('لا يعرض رمز http للمستخدم', async () => {
     mockFetch(jsonResponse({}, false, 404))
     const error = await fetchOrders().catch((e: unknown) => e)
     expect(error).toBeInstanceOf(OrdersError)
     expect((error as OrdersError).message).not.toMatch(/404/)
-    expect((error as OrdersError).detail).toContain('404')
   })
 
   it('يحول فشل الشبكة إلى خطأ network', async () => {
