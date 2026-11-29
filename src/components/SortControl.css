@@ -9,19 +9,52 @@
   font-weight: var(--font-medium);
 }
 
+.sort__field {
+  position: relative;
+}
+
 .sort__select {
+  display: block;
   block-size: 44px;
-  padding-inline: var(--space-3);
+  padding-inline: var(--space-3) 32px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--text);
   font-size: var(--text-secondary);
   font-weight: var(--font-medium);
+  appearance: none;
   cursor: pointer;
 }
 
 .sort__select:focus-visible {
+  border-color: var(--focus);
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+.sort__chevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--space-3);
+  translate: 0 -50%;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .sort__select {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .sort__select {
+    min-inline-size: 152px;
+    padding-inline: var(--space-4) 40px;
+  }
+
+  .sort__chevron {
+    inset-inline-end: var(--space-4);
+  }
 }
