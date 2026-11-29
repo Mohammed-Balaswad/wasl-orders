@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatAmount, formatDate } from './format'
+import { formatAmount, formatDate, formatDateCompact } from './format'
 
 describe('formatAmount', () => {
   it('يضيف فواصل الآلاف والعملة بأرقام لاتينية', () => {
@@ -26,5 +26,20 @@ describe('formatDate', () => {
   })
   it('تاريخ غير صالح يرجع شرطة بدل انهيار الصفحة', () => {
     expect(formatDate('not-a-date')).toBe('—')
+  })
+})
+
+describe('formatDateCompact', () => {
+  const iso = '2026-11-01T08:00:00+03:00'
+  it('يحذف السنة إذا كان التاريخ في السنة الحالية', () => {
+    const out = formatDateCompact(iso, Date.parse('2026-11-29T10:00:00+03:00'))
+    expect(out).toContain('نوفمبر')
+    expect(out).not.toContain('2026')
+  })
+  it('يذكر السنة إذا كان التاريخ في سنة سابقة', () => {
+    expect(formatDateCompact(iso, Date.parse('2027-01-05T10:00:00+03:00'))).toContain('2026')
+  })
+  it('تاريخ غير صالح يرجع شرطة', () => {
+    expect(formatDateCompact('nope')).toBe('—')
   })
 })
